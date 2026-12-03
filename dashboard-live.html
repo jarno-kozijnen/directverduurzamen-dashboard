@@ -313,9 +313,40 @@ function patchDailyChart(){
   }
   return true;
 }
+
+/* Google Bedrijfsprofiel: gecontroleerde HYPD-maandsnapshot, geen live API-koppeling. */
+const GBP_MONTHS=[
+ {key:'2026-07',label:'Juli',desktopMaps:25,desktopSearch:103,mobileMaps:55,mobileSearch:350,directions:53,calls:4,website:45},
+ {key:'2026-08',label:'Augustus',desktopMaps:27,desktopSearch:119,mobileMaps:62,mobileSearch:422,directions:44,calls:4,website:38},
+ {key:'2026-09',label:'September',desktopMaps:23,desktopSearch:131,mobileMaps:50,mobileSearch:293,directions:60,calls:6,website:75},
+ {key:'2026-10',label:'Oktober',desktopMaps:29,desktopSearch:69,mobileMaps:44,mobileSearch:61,directions:64,calls:16,website:69},
+ {key:'2026-11',label:'November',desktopMaps:20,desktopSearch:46,mobileMaps:49,mobileSearch:226,directions:54,calls:11,website:45}
+].map(m=>({...m,views:m.desktopMaps+m.desktopSearch+m.mobileMaps+m.mobileSearch,interactions:m.directions+m.calls+m.website}));
+const gbpNumber=n=>n==null?'—':Number(n).toLocaleString('nl-NL');
+function patchGbp(){
+ const {doc}=getDashboard();if(!doc)return false;
+ const selector=doc.getElementById('monthSelect'),anchor=doc.getElementById('funnel');if(!selector||!anchor)return false;
+ if(!doc.getElementById('gbpStyle')){
+ const css=doc.createElement('style');css.id='gbpStyle';css.textContent='.gbp-wrap{display:grid;gap:12px}.gbp-wrap .gbp-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.gbp-wrap .kpi-card{min-height:92px}.gbp-scroll{overflow:auto}.gbp-table{width:100%;border-collapse:collapse;font-size:10px;text-align:right;white-space:nowrap}.gbp-table th,.gbp-table td{padding:10px 8px;border-bottom:1px solid var(--border)}.gbp-table th:first-child,.gbp-table td:first-child{text-align:left}.gbp-table .selected{background:#e8f2e9;font-weight:700}.gbp-note{font-size:10px;color:var(--muted);line-height:1.55;margin:9px 0 0}.gbp-split{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.gbp-funnel{display:flex;flex-wrap:wrap;gap:8px}.gbp-stage{flex:1 1 88px;padding:10px;background:var(--soft);border:1px solid var(--border);border-radius:8px;font-size:10px}.gbp-stage b{display:block;color:var(--navy);margin:7px 0}.gbp-meter{height:6px;border-radius:4px;background:#dce5df;overflow:hidden;margin-top:8px}.gbp-meter span{display:block;height:100%;background:#84ba8a}.gbp-bar{display:grid;grid-template-columns:73px 1fr 40px;align-items:center;gap:8px;font-size:10px;margin:9px 0}.gbp-bar .gbp-meter{margin:0}@media(max-width:720px){.gbp-wrap .gbp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gbp-split{grid-template-columns:1fr}.gbp-table th,.gbp-table td{padding:8px 6px}}';doc.head.appendChild(css);}
+ let heading=doc.getElementById('gbp');
+ if(!heading){heading=doc.createElement('div');heading.id='gbp';heading.className='section-heading';heading.innerHTML='<div><h2>Google Bedrijfsprofiel</h2><p>Almelo · vindbaarheid, interacties en reputatie</p></div><span class="source-label">HYPD · peildatum 3 dec 2026</span>';anchor.before(heading);}
+ let wrap=doc.getElementById('gbpContent');if(!wrap){wrap=doc.createElement('div');wrap.id='gbpContent';wrap.className='gbp-wrap';heading.after(wrap);}
+ if(!doc.getElementById('gbpNav')){const nav=[...doc.querySelectorAll('.nav-link')].find(a=>a.getAttribute('href')==='#organisch');if(nav){const a=doc.createElement('a');a.id='gbpNav';a.className='nav-link';a.href='#gbp';a.textContent='Google Bedrijfsprofiel';nav.after(a);}}
+ if(!selector.dataset.gbpBound){selector.dataset.gbpBound='1';selector.addEventListener('change',()=>patchGbp());}
+ if(wrap.dataset.month===selector.value)return true;
+ wrap.dataset.month=selector.value;
+ const idx=GBP_MONTHS.findIndex(m=>m.key===selector.value),m=GBP_MONTHS[idx],prev=idx>0?GBP_MONTHS[idx-1]:null;
+ const compare=k=>!m?'Geen data voor deze maand':!prev?'Geen vergelijkingsmaand':prev[k]===0?'Vorige maand: 0':((m[k]-prev[k])/prev[k]*100).toLocaleString('nl-NL',{maximumFractionDigits:1,signDisplay:'always'})+'% t.o.v. '+prev.label.toLowerCase();
+ const kpis=[['Profielvertoningen','views'],['Websiteklikken','website'],['Belklikken','calls'],['Routeaanvragen','directions']].map(([label,key])=>'<article class="card kpi-card"><div class="kpi-label">'+label+'</div><div class="kpi-value">'+gbpNumber(m?.[key])+'</div><div class="kpi-note">'+compare(key)+'</div></article>').join('');
+ const rows=GBP_MONTHS.map(x=>'<tr'+(x.key===selector.value?' class="selected"':'')+'><td>'+x.label+' 2026</td><td>'+gbpNumber(x.views)+'</td><td>'+gbpNumber(x.website)+'</td><td>'+gbpNumber(x.calls)+'</td><td>'+gbpNumber(x.directions)+'</td><td>'+gbpNumber(x.interactions)+'</td></tr>').join('');
+ const distribution=m?[['Mobiel · Search',m.mobileSearch],['Mobiel · Maps',m.mobileMaps],['Desktop · Search',m.desktopSearch],['Desktop · Maps',m.desktopMaps]].map(([l,v])=>'<div class="gbp-bar"><span>'+l+'</span><div class="gbp-meter"><span style="width:'+(m.views?v/m.views*100:0)+'%"></span></div><b>'+gbpNumber(v)+'</b></div>').join(''):'<p class="gbp-note">Geen profieldata voor de geselecteerde maand.</p>';
+ wrap.innerHTML='<div class="kpi-grid gbp-kpis">'+kpis+'</div><article class="card panel"><div class="panel-head"><div><h3>Maandontwikkeling</h3><p>Juli–november 2026 · laatste maand kan nog worden aangevuld door Google</p></div></div><div class="gbp-scroll"><table class="gbp-table"><thead><tr><th>Maand</th><th>Vertoningen</th><th>Website</th><th>Bellen</th><th>Route</th><th>Interacties*</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="gbp-note">*Websiteklikken + belklikken + routeaanvragen; geen unieke personen, GA4-sessies, leads of verkopen. Vertoningen zijn de som van de vier door Google gerapporteerde apparaat-/platformcategorieën.</p></article><div class="gbp-split"><article class="card panel"><div class="panel-head"><div><h3>Waar wordt het profiel gevonden?</h3><p>Geselecteerde rapportagemaand</p></div></div>'+distribution+'</article><article class="card panel"><div class="panel-head"><div><h3>Reputatie en beheer</h3><p>Momentopname 3 december 2026, niet maandgebonden</p></div></div><div class="gbp-funnel"><div class="gbp-stage">Beoordeling<b>4,8 / 5</b>176 reviews</div><div class="gbp-stage">Beantwoord<b>140 / 176</b>79,5%</div><div class="gbp-stage">Openstaand<b>36</b>Voorlopig niet beantwoorden</div></div><div class="gbp-meter"><span style="width:79.545%"></span></div><p class="gbp-note">Nieuwe omschrijving, vier categorieën en afspraaklink verwerkt. Twintig reviewreacties geplaatst. Vier decemberposts voorbereid; nog niet gepubliceerd.</p></article></div><article class="card panel"><div class="panel-head"><div><h3>Van profiel naar commerciële resultaten</h3><p>UTM: google / organic / google_business_profile · content: appointment of afzonderlijke postcode</p></div></div><div class="gbp-funnel">'+[['Websiteklikken',gbpNumber(m?.website)],['GA4-sessies','Nog niet gekoppeld'],['Leads','Nog niet gemeten'],['Geldige leads','Nog niet gemeten'],['Afspraken','Nog niet gemeten'],['Offertes','Nog niet gemeten'],['Verkopen','Nog niet gemeten']].map(([l,v])=>'<div class="gbp-stage">'+l+'<b>'+v+'</b></div>').join('')+'</div><p class="gbp-note">GA4-property van Direct Verduurzamen en CRM-attributie nog niet beschikbaar via de gecontroleerde koppelingen. Geen dubbele telling met organische SEO-resultaten. Dit is een handmatig bijgewerkte HYPD-snapshot, geen automatische API-feed.</p></article>';
+ return true;
+}
+
 function start(){
   let attempts=0;
-  const timer=setInterval(()=>{attempts++;patchOrganicHistory();patchOrganicWork();patchSeptemberSeoWork();patchDailyChart();if(attempts>=40)clearInterval(timer);},250);
+  const timer=setInterval(()=>{attempts++;patchOrganicHistory();patchOrganicWork();patchSeptemberSeoWork();patchDailyChart();patchGbp();if(attempts>=40)clearInterval(timer);},250);
 }
 document.getElementById('client').addEventListener('load',()=>{start();setTimeout(patchOrganicHistory,1500);setTimeout(patchOrganicWork,1600);setTimeout(patchSeptemberSeoWork,1650);setTimeout(patchDailyChart,1700);});
 start();
