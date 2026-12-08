@@ -258,6 +258,132 @@ function init(){
    return;
  }
  const m=r.meta,o=r.organic,p=i>0?DATA[ORDER[i-1]]:null,metaCpl=cpl(m),prevCpl=p&&p.meta?cpl(p.meta):null;set('heroTitle',r.label);set('periodContext',r.period||`1 t/m ${new Date(Number(key.slice(0,4)),Number(key.slice(5,7)),0).getDate()} ${r.label.toLowerCase()}`);set('paidPeriod',r.paidPeriod||`Volledige maand ${r.label.toLowerCase()}`);const contextStrong=d.querySelectorAll('.context-item strong');if(contextStrong[2])contextStrong[2].textContent=r.lastCheck||'4 augustus 2026';const status=d.querySelector('.hero-status strong');if(status)status.innerHTML=r.partial?'Meta Ads: actueel t/m 17 augustus<br>Organisch (GSC): actueel t/m 16 augustus<br>Organische leads (GA4): t/m 17 augustus':'Marketingresultaten: compleet<br>Uitvoering: bijgewerkt<br>Salesresultaten: volgen';const partialNote=r.partial?'Tussenstand t/m 17 augustus':null;set('overviewMetaSpend',eur(m.spend));set('overviewMetaSpendNote',partialNote||changeText(m.spend,p?.meta.spend));set('overviewMetaLeads',fmt(m.leads));set('overviewMetaLeadsNote',partialNote||changeText(m.leads,p?.meta.leads));set('overviewMetaCpl',metaCpl!=null?eur(metaCpl):'—');set('overviewMetaCplNote',changeText(metaCpl,prevCpl,true));set('metaSpend',eur(m.spend));set('metaLeads',fmt(m.leads));set('metaLeadsNote',r.partial?'Meta-leads t/m 17 augustus':key==='2026-05'?'Alleen commerciële aanvragen':'Via Meta Ads');set('metaCpl',metaCpl!=null?eur(metaCpl):'—');set('metaCplNote',changeText(metaCpl,prevCpl,true));set('metaImpressions',fmt(m.impressions));set('metaClicks',fmt(m.clicks));set('metaClicksNote',`${fmt(m.links)} linkklikken`);set('metaEfficiencyPeriod',r.partial?'Tussenstand augustus 2026':r.label);set('metaCtr',`${dec(m.ctr)}%`);set('metaCpc',eur(m.cpc));set('metaCpm',eur(m.cpm));set('funnelPeriod',r.partial?'Augustus 2026 — tussenstand':r.label);set('funnelMetaImpressions',fmt(m.impressions));set('funnelMetaClicks',fmt(m.clicks));set('funnelMetaLeads',fmt(m.leads));const msg=d.querySelector('#monthMessage p');if(msg)msg.textContent=r.partial?'Tussenstand augustus: Meta Ads t/m 17 augustus, Search Console t/m 16 augustus en organische leads uit GA4 t/m 17 augustus.':'De rapportage bevat alleen campagnes die gericht zijn op commerciële aanvragen.';metaPanel.querySelector('p').textContent=r.partial?'Tussenstand t/m 17 augustus':'Alleen de geselecteerde maand';organicPanel.querySelector('p').textContent=r.partial?'Google Search Console t/m 16 augustus · leads uit GA4 t/m 17 augustus':'Alleen de geselecteerde maand';campaigns(m);toggleDetailSections(key);renderOrganic(r,o);dailyPanel.classList.toggle('hidden-month-section',key!=='2026-08');const dailyNav=d.getElementById('dailyCplNav');if(dailyNav)dailyNav.classList.toggle('hidden-month-section',key!=='2026-08');metaChart.data.labels=[r.label];metaChart.data.datasets[0].data=[m.spend];metaChart.data.datasets[1].data=[m.leads];metaChart.update();if(key==='2026-08')dailyChart.resize()}
+ /* PLANNING DECEMBER 2026 */
+ (function(){
+  const pcss=d.createElement('style');pcss.textContent=`
+  body.planning-mode main>*:not(#planningSection){display:none!important}
+  #planningSection{display:none}
+  body.planning-mode #planningSection{display:block}
+  #planningSection .pl-hero{background:var(--navy);color:#fff;border-radius:var(--radius-xl);padding:28px 30px;margin-bottom:16px}
+  #planningSection .pl-hero small{display:block;letter-spacing:.12em;text-transform:uppercase;font-size:10px;color:rgba(255,255,255,.65);font-weight:700}
+  #planningSection .pl-hero h1{margin:8px 0 10px;font-size:30px;line-height:1.15}
+  #planningSection .pl-hero p{margin:0;max-width:760px;font-size:14px;line-height:1.65;color:rgba(255,255,255,.85)}
+  #planningSection .pl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+  #planningSection .pl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-soft);min-width:0}
+  #planningSection .pl-card h3{margin:0 0 8px;color:var(--navy);font-size:15px}
+  #planningSection .pl-card p,#planningSection .pl-card li{font-size:13px;line-height:1.65;color:#526276;margin:0}
+  #planningSection .pl-card ul{padding-left:18px;margin:8px 0 0}
+  #planningSection .pl-card li{margin:4px 0}
+  #planningSection .pl-step{display:flex;gap:12px;align-items:flex-start}
+  #planningSection .pl-num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+  #planningSection .pl-section{margin-top:22px}
+  #planningSection .pl-section>h2{margin:0 2px 4px;color:var(--navy);font-size:18px}
+  #planningSection .pl-section>p{margin:0 2px 12px;color:var(--muted);font-size:12px;line-height:1.6}
+  #planningSection table{width:100%;border-collapse:collapse;font-size:13px}
+  #planningSection th{text-align:left;padding:9px 8px;color:#66758a;font-size:11px;border-bottom:1px solid var(--border)}
+  #planningSection td{padding:10px 8px;border-bottom:1px solid #eef1f4;vertical-align:top;color:#33405a;line-height:1.55}
+  #planningSection .pl-tag{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+  #planningSection .pl-live{background:var(--green-soft);color:var(--green-dark)}
+  #planningSection .pl-plan{background:var(--blue-soft);color:var(--navy)}
+  #planningSection .pl-prep{background:var(--warning-soft);color:var(--warning)}
+  #planningSection .pl-formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  #planningSection .pl-block{padding:10px 14px;border-radius:12px;background:#f4f7f5;border:1px solid #e3ece5;font-size:13px;color:var(--navy)}
+  #planningSection .pl-block b{display:block;font-size:11px;color:var(--green-dark);text-transform:uppercase;letter-spacing:.06em}
+  #planningSection .pl-plus{font-weight:800;color:var(--muted)}
+  #planningSection table th,#planningSection table td{white-space:normal!important;font-size:13px!important;text-transform:none;letter-spacing:0}
+  #planningSection table th{font-size:11px!important}
+  #planningSection table td:last-child{white-space:nowrap!important}
+  #planningSection .pl-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #planningSection .pl-steps .pl-step{flex-direction:column}
+  @media(max-width:1250px){#planningSection .pl-steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
+  @media(max-width:700px){#planningSection .pl-hero{padding:22px}#planningSection .pl-hero h1{font-size:24px}#planningSection td,#planningSection th{font-size:12px;padding:8px 5px}}
+  `;d.head.appendChild(pcss);
+
+  const sec=d.createElement('section');sec.id='planningSection';
+  sec.innerHTML=`
+  <div class="pl-hero">
+   <small>Planning december 2026</small>
+   <h1>Meer video's, sneller testen, nieuwe winnaars vinden</h1>
+   <p>De advertenties die het best werken, openen met echte beelden: de werkplaats, of monteurs die een kozijn tillen en plaatsen. Op dit moment draagt een video het grootste deel van de resultaten. Dat is kwetsbaar. In december bouwen we daarom een vaste manier om met bestaand beeldmateriaal snel nieuwe video's te maken en te testen, zodat we nieuwe winnaars vinden voordat de huidige uitgewerkt raakt.</p>
+  </div>
+
+  <div class="pl-section">
+   <h2>Hoe we de nieuwe video's maken</h2>
+   <p>We maken de video's met behulp van AI (Claude) op basis van het beeldmateriaal dat er al is. Zo hoeven we niet op nieuwe opnames te wachten, en kost een extra variant minuten in plaats van uren.</p>
+   <div class="pl-grid pl-steps">
+    <div class="pl-card pl-step"><div class="pl-num">1</div><div><h3>Beeldbibliotheek</h3><p>Al het bestaande beeldmateriaal (shoots van Melvin, opnames van Dennis, beelden uit de werkplaats, montage op locatie en dronebeelden) staat in een b-roll bibliotheek. Per clip staat erin wat je ziet en waarvoor hij bruikbaar is.</p></div></div>
+    <div class="pl-card pl-step"><div class="pl-num">2</div><div><h3>Vaste bouwblokken</h3><p>Elke video bestaat uit drie delen: een hook, een middenstuk en een afsluiter. De hooks staan in een vast register, zodat we precies weten welke tekst we testen.</p></div></div>
+    <div class="pl-card pl-step"><div class="pl-num">3</div><div><h3>Automatisch samenstellen</h3><p>Claude kiest per hook passend beeld, monteert de clips, zet de tekst en ondertitels in de huisstijl van Direct Verduurzamen en levert de video in de formaten 9x16, 4x5 en 1x1.</p></div></div>
+    <div class="pl-card pl-step"><div class="pl-num">4</div><div><h3>Controle voor livegang</h3><p>Elke video wordt gecontroleerd op beeld, tekst en beloftes. Er gaat niets live met een claim die niet meer klopt, zoals oude betaalbeloftes.</p></div></div>
+    <div class="pl-card pl-step"><div class="pl-num">5</div><div><h3>Testen en leren</h3><p>Elke video krijgt een vaste naam met campagne, concept, invalshoek en variant. Zo zien we per hook wat werkt. Winnaars krijgen nieuwe varianten, verliezers gaan uit.</p></div></div>
+   </div>
+   <div class="pl-card" style="margin-top:12px">
+    <h3>De opbouw van elke video</h3>
+    <div class="pl-formula">
+     <div class="pl-block"><b>Hook · 0-3 sec</b>Tekst die stopt met scrollen, op het sterkste beeld</div><span class="pl-plus">+</span>
+     <div class="pl-block"><b>Middenstuk</b>De reden: garantie, eigen montage, subsidie of financiering</div><span class="pl-plus">+</span>
+     <div class="pl-block"><b>Afsluiter</b>Gratis advies en offerte</div>
+    </div>
+    <p style="margin-top:12px">Meta beslist in de eerste seconden of iemand blijft kijken. Daarom testen we vooral de hook en houden we de afsluiter gelijk. Alle video's hebben ondertitels, want de meeste mensen kijken zonder geluid.</p>
+   </div>
+  </div>
+
+  <div class="pl-section">
+   <h2>Wat er in december loopt</h2>
+   <p>Stand 8 december 2026.</p>
+   <div class="pl-card" style="overflow-x:auto">
+    <table><thead><tr><th>Onderdeel</th><th>Wat</th><th>Status</th></tr></thead><tbody>
+     <tr><td><strong>Videotest werkgebied</strong></td><td>12 nieuwe video's die openen in de werkplaats of met monteurs die kozijnen tillen, elk met een eigen tekst. Ze draaien in een aparte testgroep naast de bestaande campagne, met een eigen budget.</td><td><span class="pl-tag pl-live">Live sinds 7 dec</span></td></tr>
+     <tr><td><strong>Nij Begun</strong></td><td>Campagne voor Groningen en Noord-Drenthe. Vier statische advertenties met elk een andere invalshoek, plus een eerste videoversie. We testen of de landingspagina of het Meta-formulier meer aanvragen oplevert.</td><td><span class="pl-tag pl-live">Live</span></td></tr>
+     <tr><td><strong>Almelo</strong></td><td>Eigen advertenties voor Almelo en omgeving, met voor-en-na beelden van projecten in Almelo en de gemeentelijke regeling.</td><td><span class="pl-tag pl-prep">In voorbereiding</span></td></tr>
+     <tr><td><strong>Reels Instagram en Facebook</strong></td><td>De statische posts worden vervangen door reels met eigen beeldmateriaal en tekst in beeld, twee per week. Ingepland: 9 dec Weetje: tocht bij je raam, 11 dec Voor en na in Almelo, 16 dec Mythe en feit: uitstraling van kunststof, 18 dec Montage: oud eruit, nieuw erin.</td><td><span class="pl-tag pl-live">Ingepland</span></td></tr>
+     <tr><td><strong>Voice-over</strong></td><td>Voor video's met alleen b-roll nemen we een eigen voice-over op, zodat de video's persoonlijker klinken.</td><td><span class="pl-tag pl-plan">Gepland</span></td></tr>
+    </tbody></table>
+   </div>
+  </div>
+
+  <div class="pl-section">
+   <h2>Planning per week</h2>
+   <div class="pl-grid">
+    <div class="pl-card"><h3>Week 49 · 1 t/m 6 dec</h3><ul><li>Nij Begun-campagne opgezet en live</li><li>Vaste mappen en naamgeving voor alle creatives</li><li>Beeldmateriaal in kaart gebracht in de b-roll bibliotheek</li></ul></div>
+    <div class="pl-card"><h3>Week 50 · 7 t/m 13 dec</h3><ul><li>12 testvideo's live</li><li>Advertenties op externe apps en sites uitgezet (veel kliks, geen aanvragen)</li><li>Eerste video in de Nij Begun-test</li><li>Start reels op 9 en 11 dec</li></ul></div>
+    <div class="pl-card"><h3>Week 51 · 14 t/m 20 dec</h3><ul><li>Eerste beoordeling van de 12 testvideo's: zwakste video's uit, budget naar de beste</li><li>Almelo-advertenties klaarzetten</li><li>Reels op 16 en 18 dec</li></ul></div>
+    <div class="pl-card"><h3>Week 52 en 53 · 21 t/m 31 dec</h3><ul><li>Nieuwe varianten op de winnende hooks</li><li>Volgende reeks reels voor januari</li><li>Shotlist voor de videograaf in januari</li></ul></div>
+   </div>
+  </div>
+
+  <div class="pl-section">
+   <h2>Hoe we meten</h2>
+   <div class="pl-grid">
+    <div class="pl-card"><h3>Hoofddoel: afspraken</h3><p>Uiteindelijk telt hoeveel afspraken een video oplevert, niet hoeveel kliks. Daarom koppelen we de aanvragen per bron aan de afspraken uit het CRM.</p></div>
+    <div class="pl-card"><h3>Per video</h3><p>Kosten per aanvraag, hoeveel mensen na 3 seconden nog kijken, en het aantal aanvragen. Een video krijgt eerst genoeg vertoningen voordat we oordelen.</p></div>
+    <div class="pl-card"><h3>Organisch</h3><p>Per reel meten we na 7 dagen weergaven, bereik, hoe lang er gekeken wordt, delen en opslaan. Een reel die organisch goed loopt, is een kandidaat voor een advertentie.</p></div>
+   </div>
+  </div>
+
+  <div class="pl-section">
+   <h2>Vanaf januari en wat we van jullie nodig hebben</h2>
+   <div class="pl-grid">
+    <div class="pl-card"><h3>Videograaf vanaf januari</h3><p>Vanaf januari levert de videograaf nieuwe, gemonteerde video's van echte projecten. Dat materiaal gaat in dezelfde bibliotheek en wordt op dezelfde manier getest. Hoe meer goed beeld, hoe meer varianten we kunnen maken.</p></div>
+    <div class="pl-card"><h3>Graag van jullie</h3><ul><li>Foto's of korte filmpjes van opgeleverde projecten, liefst met een voor-situatie</li><li>Bevestiging van de vaste teksten over fabricage, montage en garantie, zodat we die in video's kunnen gebruiken</li><li>Elke week het aantal afspraken per bron</li></ul></div>
+   </div>
+  </div>`;
+  d.querySelector('main').appendChild(sec);
+
+  const lastNav=[...d.querySelectorAll('.sidebar .nav-link')].pop();
+  const label=d.createElement('div');label.className='sidebar-label';label.style.marginTop='18px';label.textContent='Planning';
+  const pnav=d.createElement('a');pnav.className='nav-link';pnav.id='planningNav';pnav.href='#planning';pnav.textContent='Planning december';
+  if(lastNav){lastNav.insertAdjacentElement('afterend',label);label.insertAdjacentElement('afterend',pnav);}
+  const topBtn=d.createElement('a');topBtn.className='button subtle';topBtn.id='planningTopBtn';topBtn.href='#planning';topBtn.textContent='Planning december';
+  const actions=d.querySelector('.top-actions');const firstBtn=actions?.querySelector('a.button');if(firstBtn)firstBtn.insertAdjacentElement('beforebegin',topBtn);
+
+  function enter(e){if(e)e.preventDefault();d.body.classList.add('planning-mode');d.querySelectorAll('.sidebar .nav-link').forEach(a=>a.classList.toggle('active',a===pnav));w.scrollTo(0,0);try{w.history.replaceState(null,'','#planning')}catch(_){}}
+  function leave(){if(!d.body.classList.contains('planning-mode'))return;d.body.classList.remove('planning-mode');pnav.classList.remove('active');setTimeout(()=>{w.dispatchEvent(new Event('resize'))},50)}
+  pnav.addEventListener('click',enter);topBtn.addEventListener('click',enter);
+  d.querySelectorAll('.sidebar .nav-link:not(#planningNav), .top-actions a.button:not(#planningTopBtn)').forEach(a=>a.addEventListener('click',leave));
+  d.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='monthSelect')leave()},true);
+  if(location.hash==='#planning')setTimeout(enter,200);
+ })();
  sel.addEventListener('change',e=>render(e.target.value));render('2026-11');const hash=location.hash;if(hash)setTimeout(()=>d.querySelector(hash)?.scrollIntoView(),150)
 }
 document.getElementById('dashboard').addEventListener('load',init);
