@@ -295,6 +295,8 @@ function init(){
   #planningSection table td:last-child{white-space:nowrap!important}
   #planningSection .pl-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
   #planningSection .pl-steps .pl-step{flex-direction:column}
+  #planningSection .pl-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:1000px){#planningSection .pl-three{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
   @media(max-width:1250px){#planningSection .pl-steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
   @media(max-width:700px){#planningSection .pl-hero{padding:22px}#planningSection .pl-hero h1{font-size:24px}#planningSection td,#planningSection th{font-size:12px;padding:8px 5px}}
   `;d.head.appendChild(pcss);
@@ -303,8 +305,8 @@ function init(){
   sec.innerHTML=`
   <div class="pl-hero">
    <small>Planning december 2026</small>
-   <h1>Meer video's, sneller testen, nieuwe winnaars vinden</h1>
-   <p>De advertenties die het best werken, openen met echte beelden: de werkplaats, of monteurs die een kozijn tillen en plaatsen. Op dit moment draagt een video het grootste deel van de resultaten. Dat is kwetsbaar. In december bouwen we daarom een vaste manier om met bestaand beeldmateriaal snel nieuwe video's te maken en te testen, zodat we nieuwe winnaars vinden voordat de huidige uitgewerkt raakt.</p>
+   <h1>Meer video's, vaste content en de start van Direct Kozijn Offerte</h1>
+   <p>De advertenties die het best werken, openen met echte beelden: de werkplaats, of monteurs die een kozijn tillen en plaatsen. Op dit moment draagt een video het grootste deel van de resultaten. Dat is kwetsbaar. In december bouwen we daarom een vaste manier om met bestaand beeldmateriaal snel nieuwe video's te maken en te testen, zodat we nieuwe winnaars vinden voordat de huidige uitgewerkt raakt. Daarnaast loopt de vaste maandoutput door: nieuwe pagina's, herschrijvingen, social media en het Google Bedrijfsprofiel. En we starten met de nieuwe website van Direct Kozijn Offerte.</p>
   </div>
 
   <div class="pl-section">
@@ -343,12 +345,51 @@ function init(){
   </div>
 
   <div class="pl-section">
+   <h2>Vaste werkzaamheden december</h2>
+   <p>Naast de video's loopt de vaste maandoutput door. Alles wat live gaat, staat volgende maand met link in de maandrapportage.</p>
+   <div class="pl-grid pl-three">
+    <div class="pl-card"><h3>12 nieuwe pagina's</h3><ul>
+     <li><a href="https://directverduurzamen.nl/vve/" target="_blank" rel="noopener">VvE-pagina</a> voor VvE-bestuurders in het hele werkgebied <span class="pl-tag pl-live">Live 8 dec</span></li>
+     <li>Regiopagina's Groningen, Gelderland, Apeldoorn en Arnhem <span class="pl-tag pl-plan">15 dec</span></li>
+     <li>Regiopagina's Nijverdal, Rijssen, Borne, Zutphen, Heerenveen en Leeuwarden <span class="pl-tag pl-plan">22 dec</span></li>
+     <li>Pagina over Schuco-kozijnen <span class="pl-tag pl-plan">22 dec</span></li>
+    </ul></div>
+    <div class="pl-card"><h3>7 herschrijvingen</h3><ul>
+     <li><a href="https://directverduurzamen.nl/svve-subsidie/" target="_blank" rel="noopener">SVVE-subsidie voor VvE's</a> <span class="pl-tag pl-live">Live 8 dec</span></li>
+     <li>Kozijnen vervangen door kunststof en kunststof kozijnen met triple glas <span class="pl-tag pl-plan">week 50</span></li>
+     <li>Prijsverschil kunststof of hout, en hoelang kunststof kozijnen meegaan <span class="pl-tag pl-plan">17 dec</span></li>
+     <li>Isolatiewaarde van kozijnen en kozijnen plaatsen in de winter <span class="pl-tag pl-plan">22 dec</span></li>
+    </ul><p style="margin-top:8px">Overlappende subsidiepagina's voegen we samen onder de ISDE-pagina voor 2027, zodat Google een sterke pagina ziet in plaats van drie halve.</p></div>
+    <div class="pl-card"><h3>Social media</h3><ul>
+     <li>Twee reels per week op Instagram en Facebook (zie hierboven)</li>
+     <li>Na 7 dagen meten we elke reel; de beste testen we later als advertentie</li>
+     <li>Jaaroverzicht 2026 op 30 december, nadat de cijfers zijn gecontroleerd</li>
+    </ul></div>
+    <div class="pl-card"><h3>Google Bedrijfsprofiel</h3><ul>
+     <li>4 posts: ISDE-subsidie, project in Almelo, winter en gratis advies aan huis</li>
+     <li>Omschrijving en diensten bijwerken: alleen kozijnen, deuren en schuifpuien</li>
+     <li>Vaste tekst en directe link om na een oplevering om een review te vragen</li>
+    </ul></div>
+    <div class="pl-card"><h3>Meta Ads</h3><ul>
+     <li>Wekelijkse check op kosten per aanvraag en kwaliteit</li>
+     <li>Testvideo's beoordelen: na 3 dagen de zwakste uit, na 14 dagen de winnaars naar de hoofdcampagne</li>
+     <li>Nij Begun: landingspagina tegen Meta-formulier</li>
+    </ul></div>
+    <div class="pl-card" style="border-color:#cfe3d3;background:linear-gradient(135deg,#f5faf6,#fff)"><h3>Start Direct Kozijn Offerte</h3><p>De nieuwe website van <a href="https://directkozijnofferte.nl/" target="_blank" rel="noopener">directkozijnofferte.nl</a> staat sinds begin december live. In december starten we met de groei:</p><ul>
+     <li>In Search Console controleren of de oude adressen goed doorverwijzen, zodat bestaande posities behouden blijven</li>
+     <li>Eerste artikelen rond offerte aanvragen en offertes vergelijken: daar zoekt de bezoeker van Direct Kozijn Offerte op</li>
+     <li>Projectpagina's met echte projecten van Direct Verduurzamen <span class="pl-tag pl-prep">In voorbereiding</span></li>
+    </ul></div>
+   </div>
+  </div>
+
+  <div class="pl-section">
    <h2>Planning per week</h2>
    <div class="pl-grid">
     <div class="pl-card"><h3>Week 49 · 1 t/m 6 dec</h3><ul><li>Nij Begun-campagne opgezet en live</li><li>Vaste mappen en naamgeving voor alle creatives</li><li>Beeldmateriaal in kaart gebracht in de b-roll bibliotheek</li></ul></div>
-    <div class="pl-card"><h3>Week 50 · 7 t/m 13 dec</h3><ul><li>12 testvideo's live</li><li>Advertenties op externe apps en sites uitgezet (veel kliks, geen aanvragen)</li><li>Eerste video in de Nij Begun-test</li><li>Start reels op 9 en 11 dec</li></ul></div>
-    <div class="pl-card"><h3>Week 51 · 14 t/m 20 dec</h3><ul><li>Eerste beoordeling van de 12 testvideo's: zwakste video's uit, budget naar de beste</li><li>Almelo-advertenties klaarzetten</li><li>Reels op 16 en 18 dec</li></ul></div>
-    <div class="pl-card"><h3>Week 52 en 53 · 21 t/m 31 dec</h3><ul><li>Nieuwe varianten op de winnende hooks</li><li>Volgende reeks reels voor januari</li><li>Korte opnamelijst voor de monteurs: wat ze per project met de telefoon filmen</li></ul></div>
+    <div class="pl-card"><h3>Week 50 · 7 t/m 13 dec</h3><ul><li>12 testvideo's live</li><li>Advertenties op externe apps en sites uitgezet (veel kliks, geen aanvragen)</li><li>Eerste video in de Nij Begun-test</li><li>Start reels op 9 en 11 dec</li><li>VvE-pagina en SVVE-pagina live</li><li>Herschrijvingen kozijnen vervangen en triple glas</li><li>Subsidiepagina's samenvoegen onder ISDE 2027</li></ul></div>
+    <div class="pl-card"><h3>Week 51 · 14 t/m 20 dec</h3><ul><li>Eerste beoordeling van de 12 testvideo's: zwakste video's uit, budget naar de beste</li><li>Almelo-advertenties klaarzetten</li><li>Reels op 16 en 18 dec</li><li>Regiopagina's Groningen, Gelderland, Apeldoorn en Arnhem</li><li>Herschrijvingen prijsverschil en levensduur</li><li>4 posts en update Google Bedrijfsprofiel</li><li>Direct Kozijn Offerte: controle Search Console en eerste artikelen</li></ul></div>
+    <div class="pl-card"><h3>Week 52 en 53 · 21 t/m 31 dec</h3><ul><li>Nieuwe varianten op de winnende hooks</li><li>7 nieuwe pagina's: 6 regio's en Schuco</li><li>Herschrijvingen isolatiewaarde en plaatsen in de winter</li><li>Jaaroverzicht 2026 op social (30 dec)</li><li>Volgende reeks reels voor januari</li><li>Korte opnamelijst voor de monteurs: wat ze per project met de telefoon filmen</li></ul></div>
    </div>
   </div>
 
